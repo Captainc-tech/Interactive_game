@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Interaktiv historie - Du oppdager noe ingen andre vet</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    text-align: center;
+    padding: 30px;
+}
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #00c3ff;
+    color: black;
+    font-weight: bold;
+}
+button:hover {
+    background-color: #00a2d6;
+}
+.scene {
+    display: none;
+    max-width: 750px;
+    margin: auto;
+}
+.active {
+    display: block;
+}
+img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+h1 {
+    color: #00e0ff;
+}
+h2 {
+    color: #ffcc00;
+}
+</style>
+<script>
+function showScene(id) {
+    const scenes = document.querySelectorAll('.scene');
+    scenes.forEach(scene => scene.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+</script>
+</head>
+<body>
+
+<div id="start" class="scene active">
+<h1>Du oppdager noe ingen andre vet</h1>
+<img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="Mørkt bibliotek">
+<p>Du sitter alene på biblioteket etter skoletid. Regnet slår mot vinduene, og hele bygget er nesten tomt.
+Mens du blar gjennom arkivene på datamaskinen, dukker en merkelig mappe opp:</p>
+<p><strong>“PROSJEKT ECHO – STRENGT HEMMELIG”</strong></p>
+<p>Hva gjør du?</p>
+<button onclick="showScene('open')">A: Åpne mappen</button>
+<button onclick="showScene('home')">B: Lukke datamaskinen og gå hjem</button>
+<button onclick="showScene('photo')">C: Ta bilde av skjermen</button>
+</div>
+
+<div id="open" class="scene">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Overvåkningsskjermer">
+<p>Du åpner mappen. En video starter automatisk. Du ser overvåkningskameraer fra hele byen.
+En tekst vises: “Systemet overvåker alle.”</p>
+<p>Plutselig: “Bruker oppdaget.”</p>
+<button onclick="showScene('download')">A1: Laste ned filene</button>
+<button onclick="showScene('delete')">A2: Slette sporene dine</button>
+<button onclick="showScene('watchmore')">A3: Se mer på videoene</button>
+</div>
+
+<div id="delete" class="scene">
+<img src="https://images.unsplash.com/photo-1508780709619-79562169bc64" alt="Mørk skjerm">
+<h2>Slutt 1</h2>
+<p>Du sletter sporene dine og lukker programmet. Ingen oppdager noe.
+Men du vil alltid lure på hva hemmeligheten var.</p>
+<button onclick="showScene('start')">Start på nytt</button>
+</div>
+
+<div id="watchmore" class="scene">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Datamaskin kode">
+<h2>Slutt 2</h2>
+<p>Du finner en mappe med ditt eget navn. Skjermen låser seg.
+En melding vises: “Du ser for mye.”</p>
+<button onclick="showScene('start')">Start på nytt</button>
+</div>
+
+<div id="download" class="scene">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="Mørk gang">
+<p>Du laster ned dokumentene. Lyset i biblioteket slår seg av.
+Du hører fottrinn i gangen.</p>
+<button onclick="showScene('final')">Gå videre</button>
+</div>
+
+<div id="home" class="scene">
+<img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" alt="Regn ute">
+<h2>Slutt 3</h2>
+<p>Du går hjem. Neste dag er mappen borte.
+Ingen tror deg når du forteller om den.</p>
+<button onclick="showScene('start')">Start på nytt</button>
+</div>
+
+<div id="photo" class="scene">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="Mobilbilde">
+<p>Du tar et bilde av skjermen. Senere ser du koordinater nederst i dokumentet.</p>
+<button onclick="showScene('coords')">C1: Dra til koordinatene</button>
+<button onclick="showScene('teacher')">C2: Vise bildet til en lærer</button>
+<button onclick="showScene('internet')">C3: Legge bildet ut på nettet</button>
+</div>
+
+<div id="teacher" class="scene">
+<img src="https://images.unsplash.com/photo-1588072432836-e10032774350" alt="Skolekontor">
+<h2>Slutt 4</h2>
+<p>Læreren ser nervøs ut og ber deg slette bildet. Ingen vil at du skal vite sannheten.</p>
+<button onclick="showScene('start')">Start på nytt</button>
+</div>
+
+<div id="internet" class="scene">
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6" alt="Sosiale medier">
+<h2>Slutt 5</h2>
+<p>Innlegget ditt sprer seg raskt, men kontoen og bildet blir slettet.</p>
+<button onclick="showScene('start')">Start på nytt</button>
+</div>
+
+<div id="coords" class="scene">
+<img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="Forlatt bygning">
+<p>Koordinatene leder til en forlatt bygning med et skjult kontrollrom fullt av skjermer.
+En stemme sier: “Du har funnet sannheten.”</p>
+<button onclick="showScene('final')">Gå videre</button>
+</div>
+
+<div id="final" class="scene">
+<img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31" alt="Kontrollrom">
+<p>Du står foran hovedsystemet som overvåker hele byen.</p>
+<button onclick="showScene('shutdown')">A: Stenge systemet</button>
+<button onclick="showScene('media')">B: Varsle media</button>
+<button onclick="showScene('control')">C: Kontrollere systemet selv</button>
+</div>
+
+<div id="shutdown" class="scene">
+<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7" alt="Strøm av">
+<h2>Slutt 6 (God slutt)</h2>
+<p>Du trekker ut strømmen. Systemet slås av og byen er fri fra overvåkning.</p>
+<button onclick="showScene('start')">Spill igjen</button>
+</div>
+
+<div id="media" class="scene">
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c" alt="Nyheter">
+<h2>Slutt 7 (Sannheten avsløres)</h2>
+<p>Du sender filene til media. Hele hemmeligheten blir avslørt.</p>
+<button onclick="showScene('start')">Spill igjen</button>
+</div>
+
+<div id="control" class="scene">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Dataskjermer">
+<h2>Slutt 8 (Mørk slutt)</h2>
+<p>Du trykker “JA” på administrator. Nå er det du som overvåker alt.</p>
+<button onclick="showScene('start')">Spill igjen</button>
+</div>
+
+</body>
+</html>
